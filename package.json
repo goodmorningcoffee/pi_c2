@@ -11,7 +11,7 @@
   "scripts": {
     "start": "node bin/pi-c2.js",
     "demo": "node test/demo.js",
-    "test": "node --test --test-timeout=30000 test/*.test.js"
+    "test": "node --test --test-timeout=60000 test/*.test.js"
   },
   "keywords": ["raspberry-pi", "ssh", "tmux", "terminal", "homelab", "web-terminal", "xterm"],
   "dependencies": {

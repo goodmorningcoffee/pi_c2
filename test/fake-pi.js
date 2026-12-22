@@ -10,10 +10,11 @@ export async function fakePi({ user = 'pi', password = 'raspberry', name = 'fake
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'fakepi-'));
   fs.mkdirSync(path.join(home, 'bin'));
   fs.writeFileSync(path.join(home, 'bin', 'hostname'), `#!/bin/sh\nif [ "$1" = -I ]; then echo "${ips}"; else echo ${name}; ${macs.map((m) => `echo "mac|${m}"; `).join('')}fi\n`, { mode: 0o755 });
-  // Pretend sudo, reboot and boot id. Everything else is the real program.
+  // Pretend sudo, reboot, boot id and network cards (this computer's own would make all fake Pis the same machine).
+  // Everything else is the real program.
   const script = (file, text) => fs.writeFileSync(path.join(home, 'bin', file), `#!/bin/sh\n${text}\n`, { mode: 0o755 });
   fs.writeFileSync(path.join(home, 'boot_id'), 'boot-1\n');
-  script('cat', `[ "$1" = /proc/sys/kernel/random/boot_id ] && exec /bin/cat ${home}/boot_id\nexec /bin/cat "$@"`);
+  script('cat', `[ "$1" = /proc/sys/kernel/random/boot_id ] && exec /bin/cat ${home}/boot_id\ncase "$1" in /sys/class/net/*) exit 0 ;; esac\nexec /bin/cat "$@"`);
   script('sudo', `if [ "$1" = -n ]; then shift; [ -n "${sudoPassword}" ] && exit 1; exec "$@"; fi
 [ "$1" = -S ] && { read -r p; [ "$p" = "${sudoPassword}" ] || { echo "Sorry, try again. no password was provided" >&2; exit 1; }; shift 3; }
 exec "$@"`);
