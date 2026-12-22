@@ -1,0 +1,19 @@
+# ./setup.sh fills in the variables. By hand, on a computer where your user id is 1000:
+#   mkdir -p ~/.config/pi-c2                                    (otherwise Docker makes it, as root)
+#   docker compose up -d --build
+#   docker compose exec pi-c2 node bin/pi-c2.js --no-open       (prints a login link, whenever you need one)
+services:
+  pi-c2:
+    build: .
+    image: pi-c2
+    network_mode: host # pi-c2 listens on 127.0.0.1 only, and a scan needs the real network
+    user: "${PI_C2_UID:-1000}:${PI_C2_GID:-1000}"
+    environment:
+      PI_C2_PORT: "${PI_C2_PORT:-7422}"
+    volumes:
+      - "${PI_C2_DATA:-~/.config/pi-c2}:/data"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

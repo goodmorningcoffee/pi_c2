@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pi-c2</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/xterm.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/dockview.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside id="sidebar" aria-label="Machines and macros"></aside>
+  <main>
+    <header id="topbar"></header>
+    <!-- Before the terminals, so Tab reaches it: a terminal keeps the Tab key. CSS shows it at the bottom. -->
+    <section id="runs" aria-label="Macro runs" hidden></section>
+    <div id="workspace"></div>
+  </main>
+  <div id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
